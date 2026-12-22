@@ -71,5 +71,5 @@ const layers = [
     b.onpointerenter = show;
   }
   stack.onpointerleave = () => (hint.textContent = "");
-  stack.onfocusout = () => (hint.textContent = "");
+  stack.addEventListener("focusout", () => (hint.textContent = ""));
 </script>
