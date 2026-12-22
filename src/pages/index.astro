@@ -1,0 +1,42 @@
+---
+import Layout from '../components/Layout.astro'
+import Social from '../components/Social.astro'
+import Stack from '../components/Stack.astro'
+import {p,jobs,projects,metrics,awards,projectURL} from '../data/profile'
+import {skills,flows} from '../data/flows'
+import {ArrowDown,ArrowUpRight,MapPin,BriefcaseBusiness,Users,Timer,Workflow,Activity,Network,Database,Shield,Layers,Server,Code,BrainCircuit,Mail,Copy,Play,RotateCcw} from '@lucide/astro'
+const icons=[Users,Timer,Workflow,Activity]
+const types=['All',...new Set(projects.flatMap(x=>x.tags))]
+---
+<Layout title={p.title+' · Java & Spring Boot'}>
+<section id="home"><div class="wrap hero"><div class="intro">
+<div class="status"><i></i>{p.availability}</div>
+<h1>{p.name}<em>.</em></h1>
+<div class="role">{p.title}</div>
+<p>I have {p.years} years of experience building Java and Spring Boot services. I modernize mainframe applications and build AI tools for document search.</p>
+<div class="meta"><span><BriefcaseBusiness/>{jobs[0].name}</span><span><MapPin/>{p.location} · IST</span></div>
+<div class="buttons"><a class="btn primary" href="#projects">Explore my work <ArrowDown/></a><a class="btn" href="#contact">Let’s connect <ArrowUpRight/></a></div>
+<Social/>
+</div><Stack/></div>
+<div class="wrap metrics">{metrics.map(([value,label,note],i)=>{const Icon=icons[i];return <a href={projectURL(i===3?0:1)}><div><Icon/><strong>{value}</strong></div><b>{label}</b><small>{note}</small></a>})}</div></section>
+<div class="wrap">
+<section id="about" class="split"><div><small>01 / About</small><h2>{p.years} years in enterprise software.</h2>{p.photo&&<img width="150" alt={p.name} src={p.photo}/>}</div><div><p>{p.about}</p><p>{p.remote}</p><a class="accent" href="/recruiter/">Recruiter Quick View ↗</a></div></section>
+<section id="experience"><small>02 / Experience</small><h2>My engineering journey</h2>
+{jobs.map((j,i)=><details open={!i}><summary>{j.name}<span>{j.role} · {j.dates}</span></summary><p>{j.text}</p>{projects.map((x,k)=>k!==6&&Number(k===1)===i&&<a class="related" href={projectURL(k)}>{x.title} ↗</a>)}</details>)}
+<h3>Recognition</h3><div class="awards">{awards.map(a=><span>{a}</span>)}</div></section>
+<section id="projects"><small>03 / Projects</small><h2>Selected engineering work</h2>
+<div class="chips filters">{types.map((t,i)=><button aria-pressed={!i}>{t}</button>)}</div>
+<div class="cards">{[6,0,1,2,3,4,5].map(i=>{const x=projects[i],Icon=[Activity,Workflow,Server,Shield,BrainCircuit,Layers,Database][i];return <a class="card" href={projectURL(i)} data-tags={x.tags.join('|')}><div class="row"><Icon/><small>{i===6?'Personal project':i===1?'Wipro':'IBM'} · {x.tags[0]}</small><ArrowUpRight/></div><h3>{x.title}</h3><p>{x.result}</p><span>{x.stack}</span></a>})}</div></section>
+<section id="expertise"><small>04 / Expertise</small><h2>What I can build</h2>
+<div class="skills">{skills.map(([title,tech,use,k],i)=>{const Icon=[Server,Layers,Network,Shield,Activity,Code,Workflow,BrainCircuit,BrainCircuit,Database,Database,Code][i];return <div><h3><Icon/>{title}</h3><div class="chips">{tech.split(' · ').map(t=><button data-skill={t} data-level={i===11?'Learning':k>=0?'Professional experience':i===10?'Foundational knowledge':'Project study'} data-use={use} data-link={k>=0?projectURL(k):i<10?projectURL(6):'/?flow='+(-k-1)+'#engineering'}>{t}</button>)}</div></div>})}</div>
+<dialog id="skill"><div class="row"><h2></h2><button data-close aria-label="Close">✕</button></div><small></small><p></p><a class="accent">Explore related work ↗</a></dialog></section>
+<section id="engineering"><small>05 / Educational demos</small><h2>How I Think as an Engineer</h2>
+<div class="chips demos">{flows.map(([name],i)=><button data-demo={i}>{name}</button>)}</div>
+<div class="panel" id="sim"><p></p><div id="steps"></div><output aria-live="polite"></output><details><summary>Engineering trade-offs</summary><p></p></details><div class="buttons"><button class="btn primary" id="play"><Play/>Replay</button><button class="btn" id="reset"><RotateCcw/>Reset</button></div></div></section>
+<section id="contact" class="split"><div><small>06 / Contact</small><h2>Let’s work together.</h2><p>{p.roles}</p><div class="status"><i></i>{p.availability}</div><p>{p.location} · <time></time> IST (UTC+5:30)</p></div><div>
+{p.email&&<><a class="accent" href={'mailto:'+p.email}>{p.email}</a> <button data-copy={p.email} aria-label="Copy email"><Copy/></button>
+<form id="email" data-to={p.email}><input name="name" aria-label="Your name" placeholder="Your name" required maxlength="80" pattern=".*\S.*"/><input type="email" required name="email" aria-label="Your email" placeholder="Your email" maxlength="150"/><input hidden name="website" tabindex="-1" autocomplete="off"/><textarea name="message" aria-label="Message" placeholder="Tell me about the role or project" required minlength="10" maxlength="900"></textarea><button class="btn primary"><Mail/>Open email draft</button><output></output></form></>}
+{!p.email&&<a class="btn primary" href={p.linkedin||p.github}>{p.linkedin?'Connect on LinkedIn':'Visit my GitHub'} ↗</a>}<Social/></div></section></div>
+<script src="../home.ts"></script>
+</Layout>
+

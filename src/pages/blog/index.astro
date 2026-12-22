@@ -1,0 +1,10 @@
+---
+import Layout from '../../components/Layout.astro'
+import {posts} from '../../data/posts'
+---
+<Layout title="Engineering notes"><article class="wrap"><h1>Engineering notes</h1>
+{posts.length?<><input type="search" aria-label="Search articles" placeholder="Search by topic, category or tag"/>{posts.map(x=><a class="card" style="display:block;margin-top:20px" href={'/blog/'+x.id+'/'}>{x.data.title} · {x.data.category} · {x.data.tags.join(', ')}</a>)}</>:<p>For technical walkthroughs, explore my <a href="/#projects">engineering case studies</a>.</p>}</article></Layout>
+<script>
+const field=document.querySelector<HTMLInputElement>('article input')
+if(field)field.oninput=()=>document.querySelectorAll<HTMLElement>('article .card').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(field.value.toLowerCase()))
+</script>

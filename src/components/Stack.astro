@@ -1,0 +1,66 @@
+---
+const layers=[
+ ['API Gateway','Routes incoming requests and checks access before calling a service.',256,54,409,44],
+ ['AI Services','Retrieves context and coordinates model calls for an answer.',253,166,12,200],
+ ['Data Store','Stores records and embeddings for structured and semantic lookups.',254,275,415,410]
+] as const
+---
+<div class="stack">
+<svg viewBox="0 0 550 500" aria-label="Interactive example of a three-layer backend" role="group">
+<defs>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="2" fill="currentColor" opacity=".22"/></pattern>
+<linearGradient id="side"><stop stop-color="#0a252a"/><stop offset=".05" stop-color="#366661"/><stop offset=".46" stop-color="#102a30"/><stop offset=".5" stop-color="#52998e"/><stop offset=".54" stop-color="#173337"/><stop offset=".94" stop-color="#0c2127"/><stop offset="1" stop-color="#498b80"/></linearGradient>
+<linearGradient id="top" x2=".7" y2="1"><stop stop-color="#285653"/><stop offset=".45" stop-color="#122d33"/><stop offset="1" stop-color="#0b1e26"/></linearGradient>
+<radialGradient id="core"><stop stop-color="#baffeb"/><stop offset=".3" stop-color="#16ffbe" stop-opacity=".65"/><stop offset="1" stop-color="#03dbba" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-100%" width="300%" y="-100%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+<path id="face" d="M-154 -7L-13 -82Q0 -89 13 -82L154 -7Q167 0 154 7L13 82Q0 89 -13 82L-154 7Q-167 0 -154 -7Z"/>
+<g id="plate" stroke-linejoin="round">
+<use href="#face" y="23" fill="#0a171d" stroke="#57948a"/>
+<use href="#face" y="17" stroke="#57ffda" stroke-width="3" filter="url(#blur)"/>
+<use href="#face" y="16" fill="#063634" stroke="#66ffdc" stroke-width="1.6"/>
+<path d="M-160 0V12Q-160 16 -154 19L-13 94Q0 101 13 94L154 19Q160 16 160 12V0Z" stroke="#52968b" fill="url(#side)"/>
+<use href="#face" fill="url(#top)" stroke="#7cc3b7"/>
+<use href="#face" transform="scale(.94)" fill="none" stroke="#6ac9b7" opacity=".5"/>
+<ellipse rx="144" ry="75" fill="url(#core)" opacity=".58"/>
+{[1,-1].map(s=><g transform={`scale(${s},1)`}>{Array.from({length:7},(_,i)=><path d={`M ${85+i*6} ${48-i*3.19}v4`} stroke="#8affd8" opacity={i%3?1:.35}/>)}</g>)}
+</g>
+</defs>
+<rect width="550" height="500" fill="url(#dots)" mask="url(#fade)"/>
+<mask id="fade"><ellipse cx="275" cy="250" rx="285" ry="250" fill="white"/></mask>
+<g stroke="#64b5a8" opacity=".35" stroke-dasharray="3 5" fill="none"><path d="M30 343L440 125M70 155L513 391M39 407L480 172M19 222L470 462M273 12V480M113 95V382M433 95V382"/></g>
+<g transform="translate(273 122)">
+<ellipse cy="253" rx="210" ry="114" fill="url(#core)" opacity=".35"/>
+{[2,1,0].map(i=><g transform={`translate(0 ${i*109})`} class="plate" data-part={i}>
+<use href="#plate"/>
+<g transform="matrix(1 .532 -1 .532 0 0)" stroke="#56d5bf" fill="none">
+{[0,90,180,270].map(r=><g transform={`rotate(${r})`}>
+{Array.from({length:9},(_,j)=><g opacity={j%3?'.43':'.85'}><path d={`M${j*7-28} 26v${7+j%4*4}l${(j-4)*4} ${Math.abs(j-4)*4}V${65+j%3*4}`} stroke-width=".8"/><circle cx={(j-4)*11} cy={65+j%3*4} r="1.55" fill="#aaffdf"/></g>)}
+</g>)}
+<rect x="-36" y="-36" width="72" height="72" rx="6" fill="#124a42" stroke="#abffe7"/>
+<rect x="-31" y="-31" width="62" height="62" rx="4" fill="#092b2b" stroke="#68ffca"/>
+</g>
+{i===0?<g transform="scale(1 .82)" fill="none" stroke="#8effda" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M-12 -9l-12 9 12 9M12 -9l12 9 -12 9M5 -14L-5 14"/></g>:<g>
+<ellipse rx="130" ry="66" fill="url(#core)"/>
+{[-90,-45,0,45,90].map(x=><g transform={`translate(${x},${-Math.abs(x)*.35+32})`}><path d="M0 0v-118" stroke="#5efddb" opacity=".5" stroke-dasharray="3 4"/><circle r="3" fill="#adffed"><animate attributeName="cy" values="0;-102;0" dur={x? '5s':'3s'} repeatCount="indefinite"/></circle></g>)}
+</g>}
+</g>)}
+</g>
+{layers.map(([name,, , ,x,y],i)=><g class="leader" data-part={i} style="cursor:pointer">
+<path d={['M361 101L401 44H412','M176 237L142 200H117','M371 370L404 410H417'][i]} fill="none" stroke="currentColor"/>
+<circle cx={[361,176,371][i]} cy={[101,237,370][i]} r="4" fill="#75ffda" stroke="#075644"/>
+<rect x={x-4} y={y-16} height="32" width="116" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+<text x={x+54} y={y+5} font-size="14" text-anchor="middle" fill="currentColor" font-family="monospace">{name}</text></g>)}
+</svg>
+{layers.map(([name,info],i)=><button class="hit" style={`top:${16+i*22}%`} aria-label={name} data-part={i} data-info={info}></button>)}
+<output class="hint"></output>
+</div>
+<script>
+const stack=document.querySelector('.stack')!,hint=stack.querySelector('output')!
+stack.querySelectorAll<HTMLElement>('[data-part]').forEach(el=>{
+ const show=()=>{hint.textContent=stack.querySelector<HTMLButtonElement>('button[data-part="'+el.dataset.part+'"]')!.dataset.info!}
+ el.onclick=show;el.onfocus=show;el.onpointerenter=show
+})
+stack.addEventListener('pointerleave',()=>hint.textContent='')
+stack.addEventListener('focusout',()=>hint.textContent='')
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) stack.querySelector('svg')?.pauseAnimations()
+</script>

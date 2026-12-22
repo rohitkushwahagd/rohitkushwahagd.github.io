@@ -1,0 +1,15 @@
+---
+import Layout from '../components/Layout.astro'
+import Social from '../components/Social.astro'
+import {p,jobs,awards,projects,projectURL} from '../data/profile'
+---
+<Layout title="Recruiter Quick View"><article class="wrap"><small>Recruiter Quick View</small><h1>{p.name}</h1><div class="role">{p.title} · {p.years} years</div>
+<p>{p.location} · IST (UTC+5:30) · {p.availability}</p>
+{p.email&&<a href={'mailto:'+p.email}>{p.email}</a>}<Social/>
+<div class="buttons"><button class="btn" data-copy>Copy profile link</button><button class="btn" id="print">Print / Save PDF</button></div>
+<h2>Target roles</h2><p>{p.roles}</p>
+<h2>Core skills</h2><p>Java, Spring Boot, REST APIs, microservices, Angular, OAuth 2.0, OpenTelemetry, Jenkins. Personal projects with Spring AI, MCP and pgvector.</p>
+{jobs.map((j,i)=><><h2>{j.name}</h2><b>{j.role} · {j.dates}</b><p>{j.text}</p><p>{projects[i].result}</p></>)}
+<h2>Selected work</h2>{[6,0,1,2].map(k=><a class="related" href={projectURL(k)}>{projects[k].title} ↗</a>)}
+<h2>Recognition</h2><p>{awards.join(' • ')}</p>
+</article></Layout><script>document.getElementById('print')!.onclick=()=>window.print()</script>
