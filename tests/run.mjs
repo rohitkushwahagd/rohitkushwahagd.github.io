@@ -76,7 +76,23 @@ try {
   await click("#menu");
   await click('nav a[href="/#projects"]');
   await click('.filters button:text-is("AI")');
-  assert.equal(await page.locator(".card:visible").count(), 2);
+  assert.equal(await page.locator(".card:visible").count(), 4);
+  assert.equal(
+    await page
+      .locator('.card[href="/projects/resolution-intelligence/"]')
+      .isVisible(),
+    true,
+  );
+  assert.equal(await page.locator("#email").count(), 1);
+  assert.equal(
+    await page.locator("#email").evaluate((f) => f.checkValidity()),
+    false,
+  );
+  await click("[aria-label='Copy email']");
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    await page.locator("#email").getAttribute("data-to"),
+  );
   await click("[data-skill]");
   await page.keyboard.press("Escape");
   for (let n = 0; n < 6; n++) {

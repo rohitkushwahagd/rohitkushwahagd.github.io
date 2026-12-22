@@ -11,3 +11,4 @@ reports/
 private/
 
 .github/workflows/pages.yml
+.codex-attachments/

@@ -5,14 +5,15 @@ import { p, jobs, awards, projects, projectURL } from "../data/profile";
 ---
 
 <Layout title="Recruiter Quick View">
-  <article class="wrap">
-    <small>Recruiter Quick View</small>
+  <article class="wrap recruiter">
+    <small class="screen-only">Recruiter Quick View</small>
     <h1>{p.name}</h1>
     <div class="role">
-      {p.title} · {p.years} years
+      {p.title} · {p.focus}
     </div>
     <p>
-      {p.location} · IST (UTC+5:30) · {p.availability}
+      {p.years} years of experience · {p.location} · IST (UTC+5:30) ·{" "}
+      {p.availability}
     </p>
     {p.email && <a href={"mailto:" + p.email}>{p.email}</a>}
     <Social />
@@ -24,32 +25,38 @@ import { p, jobs, awards, projects, projectURL } from "../data/profile";
         Print / Save PDF
       </button>
     </div>
-    <h2>Target roles</h2>
-    <p>{p.roles}</p>
-    <h2>Core skills</h2>
+    <h2>Technical skills</h2>
     <p>
-      Java, Spring Boot, REST APIs, microservices, Angular, OAuth 2.0,
-      OpenTelemetry, Jenkins. Personal projects with Spring AI, MCP and
-      pgvector.
+      Java, Spring MVC, Spring Data JPA, Hibernate, Spring Security, REST APIs,
+      microservices, Angular, TypeScript, HTML5, CSS3, SQL, Python, MongoDB,
+      Git, CI/CD, integration testing and distributed tracing.
     </p>
-    {jobs.map((j, i) => (
+    {jobs.map((j) => (
       <>
         <h2>{j.name}</h2>
         <b>
           {j.role} · {j.dates}
         </b>
         <p>{j.text}</p>
-        <p>{projects[i].result}</p>
+        <p>{j.outcome}</p>
+        <p class="tech-line">{j.stack}</p>
       </>
     ))}
     <h2>Selected work</h2>
-    {[6, 0, 1, 2].map((k) => (
+    {[7, 1, 2, 6].map((k) => (
       <a class="related" href={projectURL(k)}>
         {projects[k].title} ↗
       </a>
     ))}
+    <h2>Education</h2>
+    <p>
+      <b>{p.education}</b>
+      <br />
+      {p.university} · {p.study}
+    </p>
     <h2>Recognition</h2>
     <p>{awards.join(" • ")}</p>
+    <p class="screen-only">{p.roles}</p>
   </article>
 </Layout>
 <script>

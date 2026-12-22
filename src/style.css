@@ -1026,3 +1026,60 @@ pre {
 .intro p {
   text-wrap: pretty;
 }
+
+.awards {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px 25px;
+}
+.awards span::before {
+  content: "✦";
+  color: var(--acc);
+  margin-right: 8px;
+}
+.tech-line {
+  font-size: 14px;
+  color: var(--acc);
+}
+@media print {
+  .screen-only {
+    display: none;
+  }
+  .recruiter.wrap {
+    font-size: 10.75pt;
+    line-height: 1.28;
+    border: none;
+  }
+  .recruiter h1 {
+    margin: 0 0 4pt;
+    font-size: 26pt;
+  }
+  .recruiter .role {
+    font-size: 14pt;
+  }
+  .recruiter h2 {
+    font-size: 13pt;
+    margin: 12pt 0 4pt;
+    color: var(--acc);
+  }
+  .recruiter p {
+    line-height: 1.38;
+    margin: 4pt 0;
+  }
+  .recruiter .tech-line {
+    font-size: 9pt;
+  }
+  .recruiter .related {
+    display: inline-block;
+    width: 49%;
+    margin: 2pt 0;
+    font-size: 9.5pt;
+  }
+  .recruiter .social {
+    margin: 5pt 0;
+    gap: 10px;
+  }
+  .recruiter .social a {
+    font-size: 8pt;
+  }
+}

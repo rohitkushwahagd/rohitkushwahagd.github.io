@@ -1,4 +1,4 @@
-import { p, jobs, projectURL } from "./data/profile";
+import { p, jobs, awards, projectURL } from "./data/profile";
 const one = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const menu = one("#menu"),
@@ -62,14 +62,35 @@ const qa: [RegExp, string, string][] = [
     "/#contact",
   ],
   [
-    /salary|notice|visa|age|phone|private|address|availability date/,
+    /salary|notice|visa|\bage\b|phone|private|address|availability date/,
     "That information isn’t listed. Please check with Rohit directly.",
     "/#contact",
   ],
   [
-    /\bai\b|rag\b|mcp|llm|generative|agent/,
-    "Rohit uses AI-assisted engineering workflows at IBM. His personal Spring AI project explores document retrieval and authorized MCP tools with synthetic data.",
+    /education|degree|university|cgpa|college/,
+    p.education + " · " + p.university + " · " + p.study,
+    "/recruiter/",
+  ],
+  [/award|recognition/, awards.join(" · "), "/#experience"],
+  [
+    /mcp|agent/,
+    "At IBM, Rohit built MCP APIs so AI agents can invoke legacy enterprise transactions through standardized tools.",
+    projectURL(2),
+  ],
+  [
+    /aws|kafka|postgres|docker/,
+    "Rohit worked with Kafka and PostgreSQL on SmartUpdate and ran Docker services on AWS using EC2, IAM, S3 and RDS.",
+    projectURL(1),
+  ],
+  [
+    /personal project|pgvector|github project/,
+    "Rohit’s personal Java RAG project uses Spring AI, pgvector and MCP with synthetic support documents.",
     projectURL(6),
+  ],
+  [
+    /\bai\b|rag\b|llm|generative|hackathon|watsonx|incident|chroma/,
+    "Rohit built an AI platform for researching past incidents. It won the IBM watsonx Hackathon and reached 15 teams and about 120 engineers. Research dropped from a day to under an hour.",
+    projectURL(7),
   ],
   [
     /remote|hire|location|time zone|role/,
@@ -78,12 +99,12 @@ const qa: [RegExp, string, string][] = [
   ],
   [
     /impact|achiev|metric|growth/,
-    "He helped scale usage from 500 to 15,000 users at Wipro and contributed to a 40% reduction in mean time to resolution at IBM.",
+    "GM’s platform grew from about 500 to over 20,000 users. SmartUpdate reduced manual effort by nearly 40%. At IBM, incident research fell from a day to under an hour.",
     "/#projects",
   ],
   [
     /trace|tracing|distributed|observability/,
-    "He connected client and server operations with OpenTelemetry at IBM, helping reduce mean time to resolution by 40%.",
+    "He connected client and server operations with OpenTelemetry at IBM, bringing traces, metrics and centralized logs together for debugging.",
     projectURL(0),
   ],
   [
@@ -93,23 +114,23 @@ const qa: [RegExp, string, string][] = [
   ],
   [
     /wipro|spring|angular/,
-    "At Wipro, Rohit developed Spring Boot microservices and Angular interfaces for General Motors. Smart Update cut dealer workflow steps by about 40%.",
+    "At Wipro, Rohit developed Spring Boot microservices and Angular interfaces for General Motors. SmartUpdate cut manual registration effort by nearly 40% for over 7,000 dealers and the claims team.",
     projectURL(1),
   ],
   [
     /ibm|moderniz|mainframe/,
-    "At IBM, Rohit works on ApplinX, exposing mainframe operations through Java APIs and improving observability and access control.",
+    "At IBM, Rohit works on ApplinX, building Angular screens and Spring Boot APIs for a product serving over 1,000 enterprise clients.",
     projectURL(2),
   ],
   [
     /project|work sample/,
-    "Explore tracing at IBM, dealer workflows at Wipro and his personal Java RAG project.",
+    "Explore the IBM Resolution Intelligence Platform, GM SmartUpdate, ApplinX modernization and a personal Java RAG project.",
     "/#projects",
   ],
   [
-    /experience|career|java|backend|background|resume|about rohit/,
+    /experience|career|java|backend|full.stack|background|resume|about rohit/,
     p.years +
-      " years in software engineering. Rohit builds Java APIs at " +
+      " years in software engineering. Rohit builds Angular applications and Java APIs at " +
       jobs[0].name +
       " after working with Spring Boot and Angular at " +
       jobs[1].name +
