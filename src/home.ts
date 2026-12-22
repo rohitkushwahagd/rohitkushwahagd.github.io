@@ -84,8 +84,8 @@ function demo(i: number) {
   reset();
 }
 buttons("[data-demo]", (b) => demo(Number(b.dataset.demo)));
-const id = Number(new URLSearchParams(location.search).get("flow"));
-demo(flows[id] ? id : 0);
+const id = Number(new URLSearchParams(location.search).get("flow") ?? 1);
+demo(flows[id] ? id : 1);
 const time = () =>
   (get("time").textContent = new Date().toLocaleTimeString("en-IN", {
     timeZone: "Asia/Kolkata",

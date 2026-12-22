@@ -35,6 +35,12 @@ export const flows = [
     "Acknowledge only after durable processing. Retries can deliver duplicates so consumers need idempotent writes.",
     "Producer:Publish an order event.|Kafka topic:Persist events by partition.|Consumer:Read the next record.|Processing:Apply business rules.|Database:Save the outcome.",
   ],
+  [
+    "AI documentation",
+    "Turn an engineering change into a draft that a teammate can check against the source.",
+    "Keep source references with each claim. A reusable template speeds up writing, but a reviewer still needs to check omissions and incorrect assumptions.",
+    "Change:Describe the intended behavior.|Sources:Select the approved notes and code changes.|Instructions:Specify the audience and document structure.|Draft:Generate a first pass with references.|Review:Check the steps against the actual change.|Publish:Share only the approved version.",
+  ],
 ];
 export const skills = [
   [

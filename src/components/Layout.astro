@@ -13,15 +13,11 @@ import {
 } from "@lucide/astro";
 import { p, jobs, projects, projectURL } from "../data/profile";
 import { posts } from "../data/posts";
-const {
-  title,
-  description = p.years +
-    " years building Java, Spring Boot and Angular applications at IBM and Wipro. Explore GM SmartUpdate and my IBM watsonx Hackathon project.",
-} = Astro.props;
+const { title, description = p.summary } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const links = [
   "Home",
-  "About",
+  "Solutions",
   "Experience",
   "Projects",
   "Expertise",
@@ -162,11 +158,14 @@ const catalog = [
             </p>
             <div role="log"></div>
             <div class="chips">
-              {["Java experience", "AI projects", "Remote work", "Contact"].map(
-                (x) => (
-                  <button>{x}</button>
-                ),
-              )}
+              {[
+                "AI solutions",
+                "AI projects",
+                "Java experience",
+                "Contact",
+              ].map((x) => (
+                <button>{x}</button>
+              ))}
             </div>
             <form>
               <input

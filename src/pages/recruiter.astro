@@ -12,7 +12,7 @@ import { p, jobs, awards, projects, projectURL } from "../data/profile";
       {p.title} · {p.focus}
     </div>
     <p>
-      {p.years} years of experience · {p.location} · IST (UTC+5:30) ·{" "}
+      {p.years} years in software engineering · {p.location} · IST (UTC+5:30) ·{" "}
       {p.availability}
     </p>
     {p.email && <a href={"mailto:" + p.email}>{p.email}</a>}
@@ -25,11 +25,12 @@ import { p, jobs, awards, projects, projectURL } from "../data/profile";
         Print / Save PDF
       </button>
     </div>
-    <h2>Technical skills</h2>
+    <h2>Applied AI solutions</h2>
     <p>
-      Java, Spring MVC, Spring Data JPA, Hibernate, Spring Security, REST APIs,
-      microservices, Angular, TypeScript, HTML5, CSS3, SQL, Python, MongoDB,
-      Git, CI/CD, integration testing and distributed tracing.
+      I build enterprise search with retrieval-augmented generation (RAG),
+      connect agents to business systems through the Model Context Protocol
+      (MCP) and automate technical documentation. My engineering background
+      spans Java, Spring Boot, Angular, Kafka and AWS.
     </p>
     {jobs.map((j) => (
       <>
@@ -37,13 +38,13 @@ import { p, jobs, awards, projects, projectURL } from "../data/profile";
         <b>
           {j.role} · {j.dates}
         </b>
-        <p>{j.text}</p>
         <p>{j.outcome}</p>
+        <p>{j.text}</p>
         <p class="tech-line">{j.stack}</p>
       </>
     ))}
     <h2>Selected work</h2>
-    {[7, 1, 2, 6].map((k) => (
+    {[7, 2, 6, 4].map((k) => (
       <a class="related" href={projectURL(k)}>
         {projects[k].title} ↗
       </a>

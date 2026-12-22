@@ -1,6 +1,6 @@
 export const p = {
   name: "Rohit Kushwaha",
-  title: "Full-Stack Developer",
+  title: "Applied AI Engineer",
   years: "4+",
   location: "Bengaluru, India",
   zone: "Asia/Kolkata",
@@ -11,29 +11,61 @@ export const p = {
   photo: "",
   meeting: "",
   resume: "/Rohit-Kushwaha.pdf",
-  focus: "Java · Spring Boot · Angular",
+  focus: "Enterprise search · AI agents · Automation",
   summary:
-    "years building web applications with Java, Spring Boot and Angular. At IBM, my AI search tool cut incident research from a full day to under an hour.",
+    "I build AI search tools and agents that work with your existing systems. At IBM, my search platform cut incident research from a full day to under an hour.",
   education: "B.Tech in Electronics & Communication Engineering",
   university: "Guru Gobind Singh Indraprastha University, New Delhi",
   study: "Sep 2019 – May 2022 · CGPA 8.8/10",
   roles:
-    "I’m open to remote full-stack, Java backend and applied AI roles, as well as freelance projects.",
+    "I’m open to remote applied AI and backend roles, as well as freelance AI projects.",
   about:
-    "At Wipro, I worked with a team of more than 30 engineers across locations. Our dealers had to re-enter information after each vehicle diagnosis. I built SmartUpdate to bring the diagnostic data straight into the registration form. That work taught me to look for the handoffs where people lose time.",
+    "I start with one task your team repeats and a few real examples. Together we define what a useful result looks like, where a person needs to review it and how we’ll measure time saved.",
   remote:
-    "At IBM, I applied the same idea to incident research. Engineers needed to find past fixes across tickets, code reviews and documentation. My hackathon project brought those sources together, and teams across IBM began using it.",
+    "I’ve worked with distributed teams at IBM and Wipro. I use Java, Spring Boot and Angular to connect AI capabilities to the applications people already use.",
 };
+export const solutions = [
+  {
+    name: "Search company knowledge",
+    title: "Find the fix buried in past tickets",
+    text: "I build search tools that use the meaning of a question to find relevant tickets, code changes and documents. Engineers can review the original sources before applying a fix.",
+    proof:
+      "At IBM, about 120 engineers across 15 teams adopted my incident research platform.",
+    project: 7,
+    demo: 1,
+    prompt: "We want to help our team find answers across…",
+  },
+  {
+    name: "Connect AI to existing systems",
+    title: "Give an AI agent a specific task",
+    text: "I turn existing business operations into tools an agent can call through the Model Context Protocol (MCP). I define the inputs, the actions each user can take and where the workflow needs human approval.",
+    proof:
+      "For IBM webMethods ApplinX, I built MCP APIs that let agents invoke legacy transactions.",
+    project: 2,
+    demo: 2,
+    prompt: "We want an AI agent to work with our existing…",
+  },
+  {
+    name: "Automate documentation",
+    title: "Turn engineering changes into reviewable drafts",
+    text: "I build reusable AI instructions that turn a change description and supporting material into a first draft. A reviewer checks the draft against the change before sharing it.",
+    proof:
+      "At IBM, I created reusable AI workflows for development and technical documentation and shared them with teammates.",
+    project: 4,
+    demo: 6,
+    prompt: "Our team spends too much time documenting…",
+  },
+] as const;
 export const jobs = [
   {
     name: "IBM India Software Labs",
     role: "Software Engineer",
     dates: "Jan 2025 – Present",
-    text: "I build Angular interfaces and Spring Boot APIs for IBM webMethods ApplinX, a modernization product serving 1,000+ enterprise clients. I exposed legacy transactions as MCP tools, added support for 27 more code pages and instrumented services with OpenTelemetry.",
+    text: "I built MCP APIs that let AI agents invoke legacy transactions in IBM webMethods ApplinX, a product serving 1,000+ enterprise clients. I also built Spring Boot services and Angular interfaces, added OpenTelemetry tracing and supported 27 additional code pages.",
     outcome:
       "My Resolution Intelligence Platform won the IBM watsonx Hackathon. About 120 engineers across 15 teams adopted it, cutting research on similar incidents from a day to under an hour.",
     stack:
-      "Java · Spring Boot · Angular · TypeScript · Spring AI · RAG · ChromaDB · MCP · OAuth 2.0 · JWT · Gradle",
+      "Spring AI · RAG · ChromaDB · MCP · Java · Spring Boot · Angular · TypeScript · OAuth 2.0 · JWT · Gradle",
   },
   {
     name: "Wipro Limited",
@@ -54,8 +86,8 @@ export const awards = [
   "Bright Beginning Award",
 ];
 export const metrics = [
-  ["20K+", "Platform users", "GM · Up from about 500", 1],
   ["<1 hr", "Incident research", "IBM · Previously a full day", 7],
+  ["15", "Teams using AI search", "IBM · About 120 engineers", 7],
   ["~40%", "Less manual effort", "GM · 7,000+ dealers", 1],
   ["1,000+", "Enterprise clients", "IBM · ApplinX", 2],
 ] as const;
@@ -93,19 +125,19 @@ export const projects = [
   },
   {
     slug: "modernization",
-    title: "Opening mainframe workflows to the web",
-    tags: ["Enterprise Modernization", "Full Stack", "Backend", "AI"],
-    stack: "Angular · Java · Spring Boot · REST APIs · MCP",
-    flow: "Web client → REST interface → Legacy operation",
+    title: "Connecting AI agents to mainframes",
+    tags: ["AI", "Enterprise Modernization", "Full Stack", "Backend"],
+    stack: "MCP · Java · Spring Boot · REST APIs · Angular",
+    flow: "AI agent → MCP tool → Legacy transaction → Result",
     problem:
-      "Teams need web access to established business operations without rewriting the underlying mainframe application.",
+      "An AI agent needs a defined way to request a business operation. A legacy green-screen interface was built for a person to navigate.",
     work: "I built Angular screens over Java and Spring Boot services for webMethods ApplinX. I also built Model Context Protocol (MCP) APIs that let AI agents invoke legacy transactions through standardized tools.",
     result:
-      "ApplinX serves 1,000+ enterprise clients. I extended host connectivity with 27 additional code pages, including Devanagari and Korean.",
+      "Agents can invoke legacy operations through standardized tools. The underlying ApplinX product serves 1,000+ enterprise clients.",
     decision:
-      "A narrow contract shields callers from changes in the host interface. It also makes explicit conversion and error handling necessary.",
-    next: "Encoding is part of the contract. I would extend round-trip tests with representative multilingual inputs.",
-    demo: 0,
+      "I prefer a tool for each well-defined operation. That limits what an agent can request, but it means specifying inputs, authorization checks and error handling for each tool.",
+    next: "I added support for 27 more code pages, including Devanagari and Korean. I would test how agents handle multilingual inputs and ambiguous results.",
+    demo: 2,
   },
   {
     slug: "access",
@@ -137,7 +169,7 @@ export const projects = [
     decision:
       "Reusable instructions improve consistency but can repeat a mistake across many drafts. I treat output as a draft to check against the underlying change.",
     next: "A useful instruction makes review easier. I would evaluate revisions against a small set of approved examples.",
-    demo: 2,
+    demo: 6,
   },
   {
     slug: "releases",
@@ -160,7 +192,7 @@ export const projectURL = (i: number) => "/projects/" + projects[i].slug + "/";
 export const rag = p.github + "/ai-project/tree/main/java-agentic-rag";
 projects.push({
   slug: "agentic-rag",
-  title: "Java-native agentic RAG",
+  title: "Answering support questions with source evidence",
   tags: ["AI", "Backend", "Full Stack"],
   stack: "Spring Boot · Spring AI · MCP · pgvector · Kafka · Angular",
   flow: "Documents → Embeddings → pgvector → Retrieval → Spring AI → Answer",
@@ -168,7 +200,7 @@ projects.push({
     "Support answers need evidence from current documents. A plausible answer based on an outdated version can be worse than no answer.",
   work: "My public learning project pairs a Java service with an Angular workspace. It uses synthetic support documents, separates ingestion from retrieval and exposes authorized MCP tools.",
   result:
-    "The repository demonstrates a design for returning evidence with generated answers. It is a local technical project with live checks tracked separately.",
+    "This local Java project pairs generated answers with evidence from synthetic support documents so reviewers can check the source.",
   decision:
     "Version-aware retrieval adds bookkeeping, but it keeps superseded chunks out of new answers. Asynchronous ingestion lets readers keep using the active version while its replacement is indexed.",
   next: "I would evaluate the cited passages separately from the wording of the answer and test document replacement under load.",

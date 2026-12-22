@@ -1,16 +1,16 @@
 ---
 const layers = [
   [
-    "API Gateway",
-    "Routes incoming requests and checks access before calling a service.",
+    "AI Agent",
+    "Chooses whether to look up evidence or call a tool for the task.",
   ],
   [
-    "AI Services",
-    "Retrieves context and coordinates model calls for an answer.",
+    "Retrieval",
+    "Finds relevant passages in tickets and documents to support an answer.",
   ],
   [
-    "Data Store",
-    "Stores records and embeddings for structured and semantic lookups.",
+    "MCP Tools",
+    "Connects the agent to specific operations in existing applications.",
   ],
 ] as const;
 ---
@@ -18,7 +18,7 @@ const layers = [
 <div
   class="stack"
   role="group"
-  aria-label="Interactive example of a three-layer backend"
+  aria-label="Interactive example of a three-part AI application"
 >
   <svg class="grid-lines" viewBox="0 0 550 500" aria-hidden="true">
     <path

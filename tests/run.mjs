@@ -73,6 +73,11 @@ try {
     )
       errors.push("overflow " + width);
   }
+  await click("[data-solution='1']");
+  assert.equal(await page.locator(".solution-detail:visible").count(), 1);
+  await click(".solution-detail:visible [data-brief]");
+  assert.match(await page.locator("#email textarea").inputValue(), /agent/);
+  await page.locator("#email textarea").fill("");
   await click("#menu");
   await click('nav a[href="/#projects"]');
   await click('.filters button:text-is("AI")');
@@ -95,7 +100,7 @@ try {
   );
   await click("[data-skill]");
   await page.keyboard.press("Escape");
-  for (let n = 0; n < 6; n++) {
+  for (let n = 0; n < 7; n++) {
     await click('[data-demo="' + n + '"]');
     await click("#steps button:last-child");
     await click("#play");
@@ -109,7 +114,7 @@ try {
   }
   await click(".ask");
   await click("#chat .chips button");
-  assert.match(await page.locator("[role=log]").innerText(), /Java/);
+  assert.match(await page.locator("[role=log]").innerText(), /AI search/);
   await page.keyboard.press("Escape");
   await page.keyboard.press("Control+k");
   await page.fill("#find input", "tracing");

@@ -1,0 +1,174 @@
+---
+import {
+  Search,
+  Network,
+  FileText,
+  ArrowUpRight,
+  ArrowDown,
+} from "@lucide/astro";
+import { p, solutions, projectURL } from "../data/profile";
+const icons = [Search, Network, FileText];
+---
+
+<section id="solutions">
+  <small>01 / AI solutions</small>
+  <h2>What does your team need?</h2>
+  <div class="solution-grid">
+    <div class="choices" role="group" aria-label="Choose an AI solution">
+      {solutions.map(({ name }, i) => {
+        const Icon = icons[i];
+        return (
+          <button
+            data-solution={i}
+            aria-pressed={i === 0}
+            aria-controls={"solution-" + i}
+          >
+            <Icon />
+            {name}
+          </button>
+        );
+      })}
+    </div>
+    <div class="solution-body" aria-live="polite">
+      {solutions.map((s, i) => (
+        <div class="solution-detail" id={"solution-" + i} hidden={i !== 0}>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <p class="proof">{s.proof}</p>
+          <div class="routes">
+            <a href={projectURL(s.project)}>
+              Read case study <ArrowUpRight />
+            </a>
+            <a href={"/?flow=" + s.demo + "#engineering"}>
+              Try demo <ArrowUpRight />
+            </a>
+            <a href="#contact" data-brief={s.prompt}>
+              Discuss this <ArrowDown />
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div id="about" class="about">
+    {p.photo && <img src={p.photo} width="80" height="80" alt={p.name} />}
+    <p>{p.about}</p>
+    <a class="accent" href="/recruiter/">
+      Recruiter Quick View ↗
+    </a>
+  </div>
+</section>
+<script>
+  const choices =
+    document.querySelectorAll<HTMLButtonElement>("[data-solution]");
+  const panels = document.querySelectorAll<HTMLElement>(".solution-detail");
+  choices.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        choices.forEach((el) =>
+          el.setAttribute("aria-pressed", String(b === el)),
+        );
+        panels.forEach((el, k) => (el.hidden = k !== i));
+      }),
+  );
+  const field = document.querySelector<HTMLTextAreaElement>("#email textarea");
+  let previous = "";
+  document.querySelectorAll<HTMLAnchorElement>("[data-brief]").forEach(
+    (link) =>
+      (link.onclick = () => {
+        if (!field || (field.value.trim() && field.value !== previous)) return;
+        previous = link.dataset.brief!;
+        field.value = previous;
+      }),
+  );
+</script>
+<style>
+  .solution-grid {
+    display: grid;
+    grid-template-columns: minmax(290px, 34%) 1fr;
+    gap: clamp(24px, 5vw, 80px);
+    align-items: start;
+  }
+  .choices {
+    display: grid;
+    gap: 10px;
+  }
+  .choices button {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-weight: 520;
+  }
+  .choices button[aria-pressed="true"] {
+    border-color: var(--acc);
+    color: var(--acc);
+    background: var(--wash);
+  }
+  .choices svg {
+    flex-shrink: 0;
+  }
+  .solution-detail h3 {
+    margin: 0;
+    font-size: clamp(23px, 2vw, 30px);
+  }
+  .solution-detail p {
+    margin: 12px 0 18px;
+  }
+  .proof {
+    border-left: 2px solid var(--acc);
+    padding-left: 16px;
+    color: var(--fg);
+  }
+  .routes,
+  .about {
+    display: flex;
+    align-items: center;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+  }
+  .routes a {
+    color: var(--acc);
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .routes svg {
+    width: 16px;
+  }
+  .about {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    justify-content: space-between;
+    scroll-margin-top: 85px;
+  }
+  .about p {
+    margin: 0;
+    max-width: 78ch;
+  }
+  @media (max-width: 820px) {
+    .solution-grid {
+      grid-template-columns: 1fr;
+    }
+    .choices button {
+      padding: 12px 14px;
+    }
+    .routes {
+      gap: 10px 17px;
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: translateY(8px);
+      opacity: 0.45;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .solution-detail {
+      animation: settle 0.25s ease-out;
+    }
+  }
+</style>

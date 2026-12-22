@@ -70,7 +70,7 @@ document.querySelectorAll<HTMLElement>("[data-copy]").forEach(
 one("[data-open]").onclick = () => chat.showModal();
 const qa: [RegExp, string, string][] = [
   [
-    /contact|reach|email|connect/,
+    /contact|reach out|email|connect with/,
     p.email || "See the available professional links on the contact page.",
     "/#contact",
   ],
@@ -83,6 +83,16 @@ const qa: [RegExp, string, string][] = [
     /education|degree|university|cgpa|college/,
     p.education + " · " + p.university + " · " + p.study,
     "/recruiter/",
+  ],
+  [
+    /solutions?|services|what can|provide/,
+    "Rohit builds AI search over company documents, connects agents to existing systems with MCP and automates engineering documentation. Explore each use case and its supporting work.",
+    "/#solutions",
+  ],
+  [
+    /documentation|drafts/,
+    "Rohit developed reusable AI instructions for technical documentation at IBM. Engineers review the drafts against the underlying changes.",
+    projectURL(4),
   ],
   [/award|recognition/, awards.join(" · "), "/#experience"],
   [
@@ -107,7 +117,7 @@ const qa: [RegExp, string, string][] = [
   ],
   [
     /remote|hire|location|time zone|role/,
-    p.location + " · IST (UTC+5:30). " + p.roles + " " + p.remote,
+    p.location + " · IST (UTC+5:30). " + p.roles,
     "/recruiter/",
   ],
   [
@@ -143,7 +153,7 @@ const qa: [RegExp, string, string][] = [
   [
     /experience|career|java|backend|full.stack|background|resume|about rohit/,
     p.years +
-      " years in software engineering. Rohit builds Angular applications and Java APIs at " +
+      " years in software engineering. Rohit builds AI search tools and Java APIs at " +
       jobs[0].name +
       " after working with Spring Boot and Angular at " +
       jobs[1].name +
