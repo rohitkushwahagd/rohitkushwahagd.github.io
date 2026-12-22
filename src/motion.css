@@ -1,0 +1,264 @@
+/* The button stays stationary for keyboard focus. Only its plate lifts. */
+.stack .hit[aria-pressed="true"] {
+  background: none;
+  color: var(--acc);
+}
+.stack .hit[aria-pressed="true"] .label {
+  border-color: var(--acc);
+  box-shadow: 0 0 20px var(--wash);
+}
+.stack:has(.hit[aria-pressed="true"]) .hit[aria-pressed="false"] .processor {
+  opacity: 0.48;
+}
+.plane:has(.hit[aria-pressed="true"]) {
+  z-index: 4;
+}
+.hit[aria-pressed="true"] .processor {
+  filter: brightness(1.2);
+}
+.stack .hint {
+  margin: 0;
+  bottom: -5%;
+  pointer-events: none;
+}
+.stack .hint:not(:empty) {
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px #0002;
+}
+
+.card .flow-art {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 122px;
+  margin: 22px -8px 0;
+  border-radius: 12px;
+  background: radial-gradient(
+    ellipse 70% 85% at 50% 25%,
+    var(--wash),
+    transparent
+  );
+  isolation: isolate;
+}
+.flow-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, var(--mut) 0.85px, transparent 1px)
+    center/14px 14px;
+  opacity: 0.2;
+  mask-image: radial-gradient(ellipse at center, black, transparent 76%);
+}
+.card .wires {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  overflow: visible;
+  z-index: -1;
+}
+.card .wire {
+  opacity: 0.7;
+}
+.signal {
+  opacity: 0;
+}
+.station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 40px;
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 500;
+}
+.station:nth-child(3) {
+  padding-top: 8.5px;
+  color: var(--acc);
+}
+.socket {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, var(--line), var(--acc) 20%);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow:
+    0 4px 0 var(--bg),
+    0 6px 16px #0002;
+}
+.station:nth-child(3) .socket {
+  background: color-mix(in srgb, var(--panel), var(--acc) 11%);
+  border-color: var(--acc);
+  box-shadow:
+    0 4px 0 var(--bg),
+    0 0 24px var(--wash);
+}
+.card .socket svg {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+}
+.card .flow-art + h3 {
+  margin-top: 14px;
+}
+@media (max-width: 460px) {
+  .station {
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+  .card .flow-art {
+    margin-left: -14px;
+    margin-right: -14px;
+  }
+}
+@keyframes draw-route {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes deliver {
+  0% {
+    stroke-dashoffset: 4;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -96;
+    opacity: 0;
+  }
+}
+@keyframes connect-node {
+  from {
+    opacity: 0.24;
+    transform: translateY(9px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes inspect-layer {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(105%);
+  }
+}
+@keyframes open-dialog {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+@keyframes reading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes change-theme {
+  from {
+    clip-path: circle(0 at var(--origin));
+  }
+  to {
+    clip-path: circle(var(--radius) at var(--origin));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .processor,
+  .label {
+    transition:
+      transform 0.5s cubic-bezier(0.22, 0.82, 0.21, 1),
+      opacity 0.32s,
+      filter 0.3s,
+      border-color 0.3s;
+  }
+  .hit[aria-pressed="true"] .processor {
+    transform: perspective(780px) translate3d(0, -7%, 42px) rotateX(-8deg)
+      scale(1.045);
+  }
+  .hit[aria-pressed="true"] .processor:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 34%,
+      #9effde55 50%,
+      transparent 66%
+    );
+    animation: inspect-layer 0.72s ease-out both;
+  }
+  .stack .hint:not(:empty),
+  dialog[open] {
+    animation: open-dialog 0.23s ease-out;
+  }
+  .drawing .station {
+    animation: connect-node 0.46s cubic-bezier(0.2, 0.85, 0.22, 1)
+      calc(var(--step) * 0.25s) backwards;
+  }
+  .drawing .wire {
+    stroke-dasharray: 100;
+    animation: draw-route 0.92s 0.1s ease both;
+  }
+  .drawing .signal,
+  .card:is(:hover, :focus-visible) .signal {
+    animation: deliver 1.18s ease-in-out;
+  }
+  .card:is(:hover, :focus-visible) .signal {
+    animation-iteration-count: infinite;
+  }
+  .card .row svg:last-child {
+    transition: transform 0.26s;
+  }
+  .card:is(:hover, :focus-visible) .row svg:last-child {
+    transform: translate(3px, -3px);
+  }
+  @supports (animation-timeline: scroll()) {
+    :where(header)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      transform-origin: left;
+      background: linear-gradient(90deg, transparent, var(--acc) 42%);
+      animation: reading linear both;
+    }
+    header::after {
+      animation-timeline: scroll(root block);
+    }
+  }
+  :root[data-transition="theme"]::view-transition-old(root),
+  :root[data-transition="theme"]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root[data-transition="theme"]::view-transition-new(root) {
+    animation: change-theme 0.55s cubic-bezier(0.3, 0.03, 0.22, 1) both;
+  }
+  :root[data-transition="theme"] * {
+    transition: none;
+  }
+  :root[data-transition="filter"] .card {
+    view-transition-name: var(--project);
+  }
+  :root[data-transition="filter"]::view-transition-group(*) {
+    animation-duration: 0.38s;
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+}

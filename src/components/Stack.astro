@@ -31,7 +31,12 @@ const layers = [
   </svg>
   {layers.map(([name, info], i) => (
     <div class={"plane plane-" + i}>
-      <button class="hit" data-info={info} aria-label={name}>
+      <button
+        class="hit"
+        data-info={info}
+        aria-label={name}
+        aria-pressed="false"
+      >
         <span class="processor">
           {i === 0 ? (
             <svg
@@ -62,14 +67,32 @@ const layers = [
 <script>
   const stack = document.querySelector<HTMLElement>(".stack")!;
   const hint = stack.querySelector("output")!;
-  for (const b of stack.querySelectorAll("button")) {
+  const hits = stack.querySelectorAll("button");
+  let selected: HTMLButtonElement | undefined;
+  function select(next?: HTMLButtonElement) {
+    selected = next;
+    for (const hit of hits)
+      hit.setAttribute("aria-pressed", String(hit === next));
+    hint.textContent = next?.dataset.info ?? "";
+  }
+  for (const b of hits) {
     const show = () => {
-      hint.textContent = b.dataset.info!;
+      if (!selected) hint.textContent = b.dataset.info!;
     };
-    b.onclick = show;
+    b.onclick = () => select(b === selected ? undefined : b);
     b.onfocus = show;
     b.onpointerenter = show;
   }
-  stack.onpointerleave = () => (hint.textContent = "");
-  stack.addEventListener("focusout", () => (hint.textContent = ""));
+  stack.onpointerleave = () => {
+    if (!selected) hint.textContent = "";
+  };
+  stack.addEventListener("focusout", (event) => {
+    if (!stack.contains(event.relatedTarget as Node | null)) select();
+  });
+  stack.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") select();
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (selected && !stack.contains(e.target as Node)) select();
+  });
 </script>

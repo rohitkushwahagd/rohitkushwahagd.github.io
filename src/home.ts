@@ -1,4 +1,6 @@
 import { flows } from "./data/flows";
+import { revealProjects, transition } from "./motion";
+revealProjects();
 const get = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const buttons = (s: string, fn: (btn: HTMLButtonElement) => void) =>
@@ -10,15 +12,18 @@ const active = (s: string, b: HTMLElement) =>
     .querySelectorAll(s)
     .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
 buttons(".filters button", (b) => {
-  active(".filters button", b);
-  document
-    .querySelectorAll<HTMLElement>(".card")
-    .forEach(
-      (a) =>
-        (a.hidden =
-          b.textContent !== "All" &&
-          !a.dataset.tags!.split("|").includes(b.textContent)),
-    );
+  if (b.getAttribute("aria-pressed") === "true") return;
+  transition("filter", () => {
+    active(".filters button", b);
+    document
+      .querySelectorAll<HTMLElement>(".card")
+      .forEach(
+        (a) =>
+          (a.hidden =
+            b.textContent !== "All" &&
+            !a.dataset.tags!.split("|").includes(b.textContent)),
+      );
+  });
 });
 buttons("[data-skill]", (b) => {
   const d = get<HTMLDialogElement>("#skill");

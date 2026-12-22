@@ -1,0 +1,119 @@
+---
+import {
+  FileSearch,
+  BrainCircuit,
+  BookOpenCheck,
+  Car,
+  Workflow,
+  ClipboardCheck,
+  Monitor,
+  Server,
+  Globe,
+  Files,
+  Database,
+  MessageSquareText,
+  Activity,
+  Network,
+  ChartNoAxesCombined,
+  KeyRound,
+  ShieldCheck,
+  LockKeyhole,
+  Code,
+  Sparkles,
+  FileText,
+  GitBranch,
+  Package,
+  Rocket,
+} from "@lucide/astro";
+const { slug } = Astro.props;
+type Stage = [typeof Server, string];
+const routes: Record<string, [Stage, Stage, Stage]> = {
+  "resolution-intelligence": [
+    [FileSearch, "Incident"],
+    [BrainCircuit, "Retrieval"],
+    [BookOpenCheck, "Past fixes"],
+  ],
+  "smart-update": [
+    [Car, "Diagnosis"],
+    [Workflow, "Kafka"],
+    [ClipboardCheck, "Registration"],
+  ],
+  modernization: [
+    [Monitor, "Mainframe"],
+    [Server, "REST API"],
+    [Globe, "Web app"],
+  ],
+  "agentic-rag": [
+    [Files, "Documents"],
+    [Database, "pgvector"],
+    [MessageSquareText, "Answer"],
+  ],
+  tracing: [
+    [Activity, "Request"],
+    [Network, "Spans"],
+    [ChartNoAxesCombined, "Trace"],
+  ],
+  access: [
+    [KeyRound, "Identity"],
+    [ShieldCheck, "Role check"],
+    [LockKeyhole, "Resource"],
+  ],
+  "ai-workflows": [
+    [Code, "Task"],
+    [Sparkles, "AI draft"],
+    [FileText, "Review"],
+  ],
+  releases: [
+    [GitBranch, "Source"],
+    [Package, "Build"],
+    [Rocket, "Deploy"],
+  ],
+};
+const stages = routes[slug];
+---
+
+{stages && (
+  <div class="flow-art" aria-hidden="true">
+    <svg
+      viewBox="0 0 300 60"
+      preserveAspectRatio="none"
+      class="wires"
+      fill="none"
+    >
+      {[-1, 1].map((side) => (
+        <path
+          d={`M50 38H80Q88 38 94 ${38 + side * 6}L103 ${38 + side * 15}Q109 ${38 + side * 21} 117 ${38 + side * 21}H183Q191 ${38 + side * 21} 197 ${38 + side * 15}L206 ${38 + side * 6}Q212 38 220 38H250`}
+          opacity=".22"
+          stroke="currentColor"
+          stroke-width="1"
+          vector-effect="non-scaling-stroke"
+        />
+      ))}
+      <path
+        class="wire"
+        d="M50 38H80Q88 38 94 32L103 23Q109 17 117 17H183Q191 17 197 23L206 32Q212 38 220 38H250"
+        pathLength="100"
+        stroke="currentColor"
+        stroke-width="1.5"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        class="signal"
+        d="M50 38H80Q88 38 94 32L103 23Q109 17 117 17H183Q191 17 197 23L206 32Q212 38 220 38H250"
+        pathLength="100"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-dasharray="4 96"
+      />
+    </svg>
+    {stages.map(([Icon, name], index) => (
+      <div class="station" style={`--step:${index}`}>
+        <div class="socket">
+          <Icon />
+        </div>
+        {name}
+      </div>
+    ))}
+  </div>
+)}

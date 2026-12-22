@@ -1,4 +1,5 @@
 import { p, jobs, awards, projectURL } from "./data/profile";
+import { transition } from "./motion";
 const one = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const menu = one("#menu"),
@@ -9,12 +10,24 @@ function toggle(open: boolean) {
 }
 menu.onclick = () => toggle(!nav.classList.contains("open"));
 nav.onclick = () => toggle(false);
-one("#theme").onclick = () => {
+one("#theme").onclick = (event) => {
   const root = document.documentElement;
-  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-  try {
-    localStorage.theme = root.dataset.theme;
-  } catch {}
+  const rect = one("#theme").getBoundingClientRect();
+  const x = event.detail ? event.clientX : rect.left + rect.width / 2;
+  const y = event.detail ? event.clientY : rect.top + rect.height / 2;
+  root.style.setProperty("--origin", x + "px " + y + "px");
+  root.style.setProperty(
+    "--radius",
+    Math.ceil(
+      Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)),
+    ) + "px",
+  );
+  transition("theme", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try {
+      localStorage.theme = root.dataset.theme;
+    } catch {}
+  });
 };
 const find = one<HTMLDialogElement>("#find"),
   chat = one<HTMLDialogElement>("#chat");

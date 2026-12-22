@@ -2,6 +2,7 @@
 import Layout from "../components/Layout.astro";
 import Social from "../components/Social.astro";
 import Stack from "../components/Stack.astro";
+import ProjectFlow from "../components/ProjectFlow.astro";
 import {
   p,
   jobs,
@@ -166,7 +167,12 @@ const types = ["All", ...new Set(projects.flatMap((x) => x.tags))];
               BrainCircuit,
             ][i];
           return (
-            <a class="card" href={projectURL(i)} data-tags={x.tags.join("|")}>
+            <a
+              class="card"
+              href={projectURL(i)}
+              data-tags={x.tags.join("|")}
+              style={`--project:case-${x.slug}`}
+            >
               <div class="row">
                 <Icon />
                 <small>
@@ -175,6 +181,7 @@ const types = ["All", ...new Set(projects.flatMap((x) => x.tags))];
                 </small>
                 <ArrowUpRight />
               </div>
+              <ProjectFlow slug={x.slug} />
               <h3>{x.title}</h3>
               <p>{x.result}</p>
               <span>{x.stack}</span>
