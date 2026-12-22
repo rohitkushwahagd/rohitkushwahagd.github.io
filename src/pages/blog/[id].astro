@@ -1,11 +1,35 @@
 ---
-import {render} from 'astro:content'
-import Layout from '../../components/Layout.astro'
-import {posts} from '../../data/posts'
-export function getStaticPaths(){return posts.map(post=>({params:{id:post.id},props:{post}}))}
-const {post}=Astro.props
-const {Content,headings}=await render(post)
+import { render } from "astro:content";
+import Layout from "../../components/Layout.astro";
+import { posts } from "../../data/posts";
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
 ---
-<Layout {...post.data}><article class="wrap"><a href="/blog/">← Engineering notes</a><h1>{post.data.title}</h1><p>{post.data.category} · {post.data.tags.join(', ')} · {Math.ceil((post.body||'').split(/\s+/).length/220)} min read</p>
-{headings.map(h=><a class="related" href={'#'+h.slug}>{h.text}</a>)}<Content/><button data-copy>Copy article link</button>
-{posts.filter(x=>x.id!==post.id&&x.data.category===post.data.category).map(x=><a class="related" href={'/blog/'+x.id+'/'}>{x.data.title}</a>)}</article></Layout>
+
+<Layout {...post.data}>
+  <article class="wrap">
+    <a href="/blog/">← Engineering notes</a>
+    <h1>{post.data.title}</h1>
+    <p>
+      {post.data.category} · {post.data.tags.join(", ")} ·{" "}
+      {Math.ceil((post.body || "").split(/\s+/).length / 220)} min read
+    </p>
+    {headings.map((h) => (
+      <a class="related" href={"#" + h.slug}>
+        {h.text}
+      </a>
+    ))}
+    <Content />
+    <button data-copy>Copy article link</button>
+    {posts
+      .filter((x) => x.id !== post.id && x.data.category === post.data.category)
+      .map((x) => (
+        <a class="related" href={"/blog/" + x.id + "/"}>
+          {x.data.title}
+        </a>
+      ))}
+  </article>
+</Layout>

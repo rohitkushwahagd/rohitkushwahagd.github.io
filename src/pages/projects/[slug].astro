@@ -1,13 +1,61 @@
 ---
-import {projects,p,rag} from '../../data/profile'
-import Layout from '../../components/Layout.astro'
-export function getStaticPaths(){return projects.map((x,i)=>({params:{slug:x.slug},props:{x,i}}))}
-const {x,i}=Astro.props
+import { projects, p, rag } from "../../data/profile";
+import Layout from "../../components/Layout.astro";
+export function getStaticPaths() {
+  return projects.map((x, i) => ({
+    params: { slug: x.slug },
+    props: { x, i },
+  }));
+}
+const { x, i } = Astro.props;
 ---
-<Layout title={x.title} description={x.problem}><article class="wrap"><a href="/#projects">← All projects</a>
-<h1>{x.title}</h1><small>{i===6?'Personal project':`Professional experience · ${i===1?'Wipro':'IBM'}`}</small>
-<p>{x.stack}</p><h2>The problem</h2><p>{x.problem}</p><h2>My contribution</h2><p>{x.work}</p>
-<div class="panel"><small>Conceptual architecture</small><h3>{x.flow}</h3><a href={'/?flow='+x.demo+'#engineering'}>Explore a related demo ↗</a></div>
-<h2>Engineering trade-offs</h2><p>{x.decision}</p><h2>Outcome</h2><p>{x.result}</p><h2>What I’d test next</h2><p>{x.next}</p>
-<div class="buttons">{i===6&&<a class="btn" href={rag}>GitHub repository ↗</a>}<button class="btn" data-copy>Copy case study link</button><a href="/#contact">Contact me ↗</a></div>
-<script is:inline type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'CreativeWork',name:x.title,description:x.problem,author:{'@type':'Person',name:p.name}})}/></article></Layout>
+
+<Layout title={x.title} description={x.problem}>
+  <article class="wrap">
+    <a href="/#projects">← All projects</a>
+    <h1>{x.title}</h1>
+    <small>
+      {i === 6
+        ? "Personal project"
+        : `Professional experience · ${i === 1 ? "Wipro" : "IBM"}`}
+    </small>
+    <p>{x.stack}</p>
+    <h2>The problem</h2>
+    <p>{x.problem}</p>
+    <h2>My contribution</h2>
+    <p>{x.work}</p>
+    <div class="panel">
+      <small>Conceptual architecture</small>
+      <h3>{x.flow}</h3>
+      <a href={"/?flow=" + x.demo + "#engineering"}>Explore a related demo ↗</a>
+    </div>
+    <h2>Engineering trade-offs</h2>
+    <p>{x.decision}</p>
+    <h2>Outcome</h2>
+    <p>{x.result}</p>
+    <h2>What I’d test next</h2>
+    <p>{x.next}</p>
+    <div class="buttons">
+      {i === 6 && (
+        <a class="btn" href={rag}>
+          GitHub repository ↗
+        </a>
+      )}
+      <button class="btn" data-copy>
+        Copy case study link
+      </button>
+      <a href="/#contact">Contact me ↗</a>
+    </div>
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: x.title,
+        description: x.problem,
+        author: { "@type": "Person", name: p.name },
+      })}
+    />
+  </article>
+</Layout>
