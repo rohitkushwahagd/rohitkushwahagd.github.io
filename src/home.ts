@@ -110,18 +110,30 @@ if (email)
     o.textContent =
       "Send from your email app. If it didn’t open, copy the address above.";
   };
-function update() {
-  const sections = Array.from(document.querySelectorAll("main section"));
-  const current =
-    window.scrollY + innerHeight >= document.documentElement.scrollHeight - 5
-      ? "contact"
-      : sections.filter((x) => x.getBoundingClientRect().top < 150).pop()?.id ||
-        "home";
-  document
-    .querySelectorAll("nav a")
-    .forEach((a) =>
-      a.classList.toggle("active", a.getAttribute("href") === "/#" + current),
-    );
+const sections = Array.from(document.querySelectorAll("main section"));
+const links = Array.from(document.querySelectorAll("nav a"));
+let previous = "";
+function mark(id: string) {
+  if (previous === id) return;
+  previous = id;
+  for (const a of links)
+    a.classList.toggle("active", a.getAttribute("href") === "/#" + id);
 }
-addEventListener("scroll", update, { passive: true });
-update();
+const visible = new Set<Element>();
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (
+        entry.isIntersecting &&
+        (entry.target.id !== "contact" || entry.intersectionRatio >= 0.5)
+      )
+        visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    const current = sections.find((s) => visible.has(s));
+    if (current) mark(visible.has(sections.at(-1)!) ? "contact" : current.id);
+  },
+  { rootMargin: "-90px 0px -60px 0px", threshold: [0, 0.5] },
+);
+sections.forEach((s) => sectionObserver.observe(s));
+mark(location.hash.slice(1) || "home");

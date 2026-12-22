@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/geist/index.css";
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "../style.css";
 import {
   Sun,
@@ -48,6 +48,13 @@ const catalog = [
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={geist}
+      crossorigin="anonymous"
     />
     <title>{title} | {p.name}</title>
     <meta name="description" content={description} />

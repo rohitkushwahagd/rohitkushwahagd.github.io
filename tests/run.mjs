@@ -21,6 +21,33 @@ try {
   });
   await page.goto(base + "/");
   const click = (s) => page.locator(s).first().click();
+  const planes = page.locator(".plane");
+  const transforms = () =>
+    planes.evaluateAll((list) =>
+      list.map((el) => getComputedStyle(el).transform),
+    );
+  assert.deepEqual(await transforms(), ["none", "none", "none"]);
+  for (const hit of await page.locator(".hit").all()) {
+    await hit.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(
+      await page.locator(".hint").textContent(),
+      await hit.getAttribute("data-info"),
+    );
+  }
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.evaluate(() => scrollTo({ top: 330, behavior: "instant" }));
+  await page.waitForFunction(() =>
+    getComputedStyle(document.querySelector(".plane")).transform.startsWith(
+      "matrix3d",
+    ),
+  );
+  assert.equal(new Set(await transforms()).size, 3);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => {
+    document.activeElement.blur();
+    scrollTo({ top: 0, behavior: "instant" });
+  });
   const audit = async () => {
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-170 -90 340 210">
+<defs>
+  <linearGradient id="side">
+    <stop stop-color="#0a252a"/><stop offset=".05" stop-color="#366661"/>
+    <stop offset=".46" stop-color="#102a30"/><stop offset=".5" stop-color="#52998e"/>
+    <stop offset=".54" stop-color="#173337"/><stop offset=".94" stop-color="#0c2127"/>
+    <stop offset="1" stop-color="#498b80"/>
+  </linearGradient>
+  <linearGradient id="top" x2=".7" y2="1">
+    <stop stop-color="#285653"/><stop offset=".45" stop-color="#122d33"/><stop offset="1" stop-color="#0b1e26"/>
+  </linearGradient>
+  <radialGradient id="core">
+    <stop stop-color="#baffeb"/><stop offset=".3" stop-color="#16ffbe" stop-opacity=".65"/>
+    <stop offset="1" stop-color="#03dbba" stop-opacity="0"/>
+  </radialGradient>
+  <path id="face" d="M-154 -7L-13 -82Q0 -89 13 -82L154 -7Q167 0 154 7L13 82Q0 89 -13 82L-154 7Q-167 0 -154 -7Z"/>
+  <g id="circuit" stroke="#56d5bf" stroke-width=".8">
+    <path opacity=".6" d="M-28 26v7l-16 16v16M-21 26v11l-12 12v20M-14 26v15l-8 8v24M-7 26v19l-4 4v16M0 26v43M7 26v11l4 4v32M14 26v15l8 8v16M21 26v19l12 12v12M28 26v7l16 16v24"/>
+    <path stroke="#aaffdf" stroke-width="3" stroke-linecap="round" d="M-44 65h0M-33 69h0M-22 73h0M-11 65h0M0 69h0M11 73h0M22 65h0M33 69h0M44 73h0"/>
+  </g>
+  <path id="pins" stroke="#8affd8" d="M85 48v4M91 45v4M97 42v4M103 39v4M109 36v4M115 33v4M121 30v4"/>
+</defs>
+<use href="#face" y="23" fill="#0a171d" stroke="#57948a"/>
+<use href="#face" y="16" fill="#063634" stroke="#57ffda" stroke-width="9" opacity=".16"/>
+<use href="#face" y="16" fill="#063634" stroke="#66ffdc" stroke-width="1.6"/>
+<path d="M-160 0V12Q-160 16 -154 19L-13 94Q0 101 13 94L154 19Q160 16 160 12V0Z" stroke="#52968b" fill="url(#side)"/>
+<use href="#face" fill="url(#top)" stroke="#7cc3b7"/>
+<use href="#face" transform="scale(.94)" fill="none" stroke="#6ac9b7" opacity=".5"/>
+<ellipse rx="144" ry="75" fill="url(#core)" opacity=".58"/>
+<use href="#pins"/><use href="#pins" transform="scale(-1 1)"/>
+<g transform="matrix(1 .532 -1 .532 0 0)" fill="none">
+  <use href="#circuit"/><use href="#circuit" transform="rotate(90)"/>
+  <use href="#circuit" transform="rotate(180)"/><use href="#circuit" transform="rotate(270)"/>
+  <rect x="-36" y="-36" width="72" height="72" rx="6" fill="#124a42" stroke="#abffe7"/>
+  <rect x="-31" y="-31" width="62" height="62" rx="4" fill="#092b2b" stroke="#68ffca"/>
+</g>
+</svg>
